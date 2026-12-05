@@ -1,11 +1,10 @@
 import { bucket, connectGallery, galleryConfigured, readGallery } from './gallery-data.js';
 
-async function showGallery() {
-  const gallery = document.querySelector('.gallery');
-  const originalItems = new Map(Array.from(gallery.children, figure => [
-    figure.querySelector('img, source').getAttribute('src'), figure
+async function showGallery(gallery, staticPhotos) {
+  const originalItems = new Map(Array.from(gallery.querySelectorAll('figure:not([data-static-photo])'), figure => [
+    figure.querySelector('img, source')?.getAttribute('src'), figure
   ]));
-  gallery.replaceChildren();
+  gallery.replaceChildren(...staticPhotos);
   const client = await connectGallery({
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
@@ -40,20 +39,16 @@ async function showGallery() {
     return [figure];
   });
 
-  if (figures.length) {
-    gallery.replaceChildren(...figures);
-  } else {
-    const message = document.createElement('p');
-    message.textContent = 'No gallery media yet.';
-    gallery.replaceChildren(message);
-  }
+  gallery.replaceChildren(...figures, ...staticPhotos);
 }
 
 if (galleryConfigured) {
-  showGallery().catch(error => {
+  const gallery = document.querySelector('.gallery');
+  const staticPhotos = gallery.querySelectorAll('[data-static-photo]');
+  showGallery(gallery, staticPhotos).catch(error => {
     console.warn('Could not load gallery from Supabase', error);
     const message = document.createElement('p');
-    message.textContent = 'The gallery is temporarily unavailable.';
-    document.querySelector('.gallery').replaceChildren(message);
+    message.textContent = 'Some gallery media is temporarily unavailable.';
+    gallery.prepend(message);
   });
 }

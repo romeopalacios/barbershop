@@ -60,6 +60,15 @@
   border-bottom: 1px solid #444;
 }
 
+.gallery-admin .item-preview {
+  display: block;
+  width: min(100%, 14rem);
+  height: 9rem;
+  object-fit: contain;
+  background: #161616;
+  margin-bottom: .5rem;
+}
+
 .gallery-admin .item-actions {
   display: flex;
   flex-wrap: wrap;

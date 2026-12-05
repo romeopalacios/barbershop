@@ -76,6 +76,32 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const djVideoRow = document.getElementById('dj-video-row');
+const djVideoControls = document.querySelector('.dj-video-controls');
+const [previousVideo, nextVideo] = djVideoControls.querySelectorAll('button');
+
+const updateVideoArrows = () => {
+  const remaining = djVideoRow.scrollWidth - djVideoRow.clientWidth - djVideoRow.scrollLeft;
+  previousVideo.disabled = djVideoRow.scrollLeft < 1;
+  nextVideo.disabled = remaining < 1;
+};
+
+djVideoControls.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    const [firstClip, secondClip] = djVideoRow.children;
+    const step = secondClip.offsetLeft - firstClip.offsetLeft;
+    djVideoRow.scrollBy({
+      left: Number(button.dataset.djScroll) * step,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
+});
+
+djVideoRow.addEventListener('scroll', updateVideoArrows, { passive: true });
+new ResizeObserver(updateVideoArrows).observe(djVideoRow);
+updateVideoArrows();
+djVideoControls.hidden = false;
+
 const form = document.getElementById('contactForm');
 
 form.addEventListener('submit', (event) => {

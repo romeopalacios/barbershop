@@ -7,6 +7,7 @@ const upload = document.querySelector('#gallery-upload');
 const signout = document.querySelector('#gallery-signout');
 const order = document.querySelector('#gallery-order');
 const orderHeading = document.querySelector('#gallery-order-heading');
+const empty = document.querySelector('#gallery-empty');
 const extensions = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -52,7 +53,21 @@ async function initialize() {
     const items = await readGallery(client);
     order.replaceChildren(...items.map((item, index) => {
       const row = document.createElement('li');
-      row.textContent = item.caption;
+      const media = document.createElement(item.kind === 'video' ? 'video' : 'img');
+      media.className = 'item-preview';
+      if (item.kind === 'video') {
+        media.controls = true;
+        media.playsInline = true;
+        media.preload = 'metadata';
+        media.setAttribute('aria-label', item.caption);
+      } else {
+        media.alt = item.caption;
+        media.loading = 'lazy';
+      }
+      media.src = item.legacy_path || storage.getPublicUrl(item.storage_path).data.publicUrl;
+
+      const caption = document.createElement('p');
+      caption.textContent = item.caption;
       const actions = document.createElement('div');
       actions.className = 'item-actions';
 
@@ -94,9 +109,10 @@ async function initialize() {
         });
         actions.append(button);
       }
-      row.append(actions);
+      row.append(media, caption, actions);
       return row;
     }));
+    empty.hidden = items.length > 0;
   }
 
   async function showSession(session) {
@@ -105,6 +121,7 @@ async function initialize() {
     signout.hidden = !session;
     upload.hidden = true;
     orderHeading.hidden = true;
+    empty.hidden = true;
     order.replaceChildren();
     if (!session) return 'Sign in with your gallery manager account.';
 
@@ -116,7 +133,7 @@ async function initialize() {
     await refreshOrder();
     upload.hidden = false;
     orderHeading.hidden = false;
-    return order.childElementCount ? '' : 'The gallery is empty.';
+    return '';
   }
 
   login.addEventListener('submit', event => {
