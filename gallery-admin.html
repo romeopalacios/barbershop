@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Manage Gallery | The Don LA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gallery-admin.css">
+</head>
+<body>
+  <main class="gallery-admin">
+    <a href="./#work">← Back to the site</a>
+    <h1>Manage Gallery</h1>
+    <p id="gallery-status" role="status">Connecting…</p>
+
+    <form id="gallery-login" hidden>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button button-primary">Sign in</button>
+    </form>
+
+    <section id="gallery-manager" hidden>
+      <button type="button" id="gallery-signout">Sign out</button>
+      <form id="gallery-upload">
+        <fieldset>
+          <legend>Upload media</legend>
+          <label>Photo or video
+            <input type="file" name="media" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required>
+          </label>
+          <small>JPG, PNG, WebP, MP4 or WebM. Up to 50 MB.</small>
+          <label>Caption <input name="caption" maxlength="120" required></label>
+          <button class="button button-primary">Upload</button>
+        </fieldset>
+      </form>
+      <h2 id="gallery-order-heading">Gallery order</h2>
+      <ol id="gallery-order"></ol>
+    </section>
+  </main>
+  <script type="module" src="gallery-admin.js"></script>
+</body>
+</html>

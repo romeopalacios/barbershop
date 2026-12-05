@@ -1,0 +1,68 @@
+.gallery-admin {
+  width: min(100% - 2rem, 48rem);
+  margin: 3rem auto;
+}
+
+.gallery-admin h1 {
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  margin-bottom: .5rem;
+}
+
+.gallery-admin > a {
+  text-decoration: underline;
+}
+
+.gallery-admin form {
+  margin: 1.5rem 0;
+}
+
+.gallery-admin label {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .75rem;
+}
+
+.gallery-admin input,
+.gallery-admin button {
+  max-width: 100%;
+  padding: .6rem .8rem;
+}
+
+.gallery-admin button:not(.button-primary),
+.gallery-admin input,
+.gallery-admin fieldset {
+  border: 1px solid #666;
+  border-radius: .25rem;
+  background: #161616;
+  color: #f3f3f3;
+}
+
+.gallery-admin button {
+  cursor: pointer;
+}
+
+.gallery-admin button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.gallery-admin small {
+  display: block;
+  margin-bottom: .75rem;
+}
+
+.gallery-admin ol {
+  padding-left: 1.5rem;
+}
+
+.gallery-admin li {
+  padding: .75rem 0;
+  border-bottom: 1px solid #444;
+}
+
+.gallery-admin .item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .5rem;
+}
