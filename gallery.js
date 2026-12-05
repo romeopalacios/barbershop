@@ -52,6 +52,6 @@ if (galleryConfigured) {
     console.warn('Could not load gallery from Supabase', error);
     const message = document.createElement('p');
     message.textContent = 'Some gallery media is temporarily unavailable.';
-    gallery.prepend(message);
+    gallery.before(message);
   });
 }

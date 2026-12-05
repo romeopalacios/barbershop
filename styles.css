@@ -60,7 +60,29 @@
   .section{padding:72px var(--pad)}
   .section-heading{margin-bottom:34px}
   .section-heading h2,.services h2,.contact h2,.book-panel h2{font-size:clamp(48px,15vw,68px)}
-  .gallery{gap:18px}
+  .gallery {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-inline: 0 calc(-1 * var(--pad));
+    padding-inline-end: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery > .gallery-item {
+    flex: 0 0 88%;
+    min-width: 0;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+  .gallery > .gallery-item:last-child { scroll-snap-align: end; }
+  .gallery > .gallery-item.reveal {
+    opacity: 1;
+    transform: none;
+  }
   .gallery-item,.gallery-wide,.gallery-tall,.gallery-item:nth-child(1),.gallery-item:nth-child(4),.gallery-item:nth-child(even){aspect-ratio:4/5}
   .gallery-item figcaption{left:10px;bottom:10px}
   .service-list a{min-height:76px;padding:18px 0;grid-template-columns:46px 1fr 24px}
