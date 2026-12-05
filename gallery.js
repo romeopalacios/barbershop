@@ -4,7 +4,6 @@ async function showGallery(gallery, staticPhotos) {
   const originalItems = new Map(Array.from(gallery.querySelectorAll('figure:not([data-static-photo])'), figure => [
     figure.querySelector('img, source')?.getAttribute('src'), figure
   ]));
-  gallery.replaceChildren(...staticPhotos);
   const client = await connectGallery({
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
@@ -39,7 +38,11 @@ async function showGallery(gallery, staticPhotos) {
     return [figure];
   });
 
-  gallery.replaceChildren(...figures, ...staticPhotos);
+  const hasOriginalItems = items.some(item => originalItems.has(item.legacy_path));
+  if (!hasOriginalItems && !figures.length) return;
+
+  const fallbackItems = hasOriginalItems ? [] : originalItems.values();
+  gallery.replaceChildren(...fallbackItems, ...figures, ...staticPhotos);
 }
 
 if (galleryConfigured) {
